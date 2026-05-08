@@ -17,20 +17,23 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-           Text(
-            currentQuestion.text,
-            style: const TextStyle(color: Colors.white,),
-          ),
-           SizedBox(height: 20),
-          AnswerButton(onTap: () {}, answerText: currentQuestion.answer[0]),
-          AnswerButton(onTap: () {}, answerText: currentQuestion.answer[1]),
-          AnswerButton(onTap: () {}, answerText: currentQuestion.answer[2]),
-          AnswerButton(onTap: () {}, answerText: currentQuestion.answer[3]),
-         
-        ],
+      child: Container(
+        padding: EdgeInsets.all(40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              currentQuestion.text,
+              style: const TextStyle(color: Colors.white),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 20),
+            ...currentQuestion.getShuffledAnswers().map((answer) {
+              return AnswerButton(onTap: () {}, answerText: answer);
+            }),
+          ],
+        ),
       ),
     );
   }
